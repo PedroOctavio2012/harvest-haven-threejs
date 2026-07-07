@@ -28,3 +28,5 @@ Thumbs.db
 
 # Hermes/browser artifacts
 .cache/
+.vercel
+.env*

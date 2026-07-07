@@ -158,6 +158,10 @@ pnpm run preview -- --port 5285
 
 ## Deployment
 
+Production deployment:
+
+**https://harvest-haven-threejs.vercel.app**
+
 This project is configured for Vercel with `vercel.json`:
 
 ```json

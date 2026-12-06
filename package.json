@@ -1,31 +1,16 @@
 {
-  "name": "harvest-haven-threejs",
-  "version": "1.0.0",
-  "description": "A polished FarmVille-inspired browser farm simulation built with Three.js, TypeScript, Vite, and procedural 3D art.",
+  "name": "octo-vet-jersey-dairy-farm",
+  "version": "1.1.0",
+  "private": true,
   "type": "module",
-  "license": "MIT",
+  "description": "Octo Vet Jersey Dairy Farm simulation and local dashboard.",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc && vite build",
-    "preview": "vite preview --host 127.0.0.1"
-  },
-  "keywords": [
-    "threejs",
-    "vite",
-    "typescript",
-    "farm-sim",
-    "farmville",
-    "browser-game",
-    "procedural-art",
-    "isometric-game"
-  ],
-  "dependencies": {
-    "@vitejs/plugin-basic-ssl": "latest",
-    "three": "latest",
-    "vite": "latest"
+    "test": "node --test",
+    "serve": "vite --host 127.0.0.1",
+    "check": "node --check src/engine/octo-vet-engine.mjs && node --check src/app.js",
+    "doctor": "node scripts/environment-check.mjs"
   },
   "devDependencies": {
-    "@types/three": "^0.185.0",
-    "typescript": "latest"
+    "vite": "^6.4.1"
   }
 }

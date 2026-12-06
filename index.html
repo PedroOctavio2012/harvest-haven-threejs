@@ -1,48 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Harvest Haven — AAA Farm Sim</title>
-  <style>
-    .site-attribution {
-      position: fixed;
-      right: max(12px, env(safe-area-inset-right));
-      bottom: max(12px, env(safe-area-inset-bottom));
-      z-index: 2147483647;
-      display: inline-flex;
-      align-items: center;
-      padding: 0.48rem 0.72rem;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      background: rgba(8, 10, 18, 0.72);
-      color: #fff;
-      font: 700 12px/1.1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      pointer-events: auto;
-    }
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff8fb">
+  <meta name="description" content="Octo Vet Jersey Dairy Farm, simulação operacional de uma fazenda leiteira.">
+  <title>Octo Vet | Jersey Dairy Farm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="Octo Vet início">
+        <span class="brand-mark">O<span>8</span></span>
+        <span><strong>OCTO VET</strong><small>JERSEY DAIRY FARM</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><i></i> SIMULATION CORE <b id="engine-version">v1.1.0</b></span>
+        <span class="clock-chip" id="clock-label">DIA 01 · 00:00</span>
+      </div>
+    </header>
 
-    .site-attribution:hover,
-    .site-attribution:focus-visible {
-      transform: translateY(-1px);
-      background: rgba(16, 20, 34, 0.86);
-      outline: 2px solid rgba(255, 255, 255, 0.36);
-      outline-offset: 2px;
-    }
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">OCTÓVIUN STUDIOS <span>·</span> FARM SYSTEMS</p>
+          <h1>Central da <em>Fazenda.</em></h1>
+          <p class="hero-copy">Uma visão operacional da fazenda Jersey. Cada minuto, rota e estação faz parte da simulação.</p>
+        </div>
+        <div class="hero-actions glass">
+          <button class="button button-primary" id="play-button">▶ Iniciar</button>
+          <button class="button button-soft" id="step-button">+ 1 passo</button>
+          <button class="button button-soft" id="reset-button">↻ Reiniciar</button>
+        </div>
+      </section>
 
-    @media (max-width: 640px) {
-      .site-attribution {
-        right: max(10px, env(safe-area-inset-right));
-        bottom: max(10px, env(safe-area-inset-bottom));
-        padding: 0.42rem 0.62rem;
-        font-size: 11px;
-      }
-    }
-  </style></head><body><div id="app"></div>
-  <a
-    class="site-attribution"
-    href="https://carlomigueldy.dev"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Visit carlomigueldy.dev"
-  >carlomigueldy.dev</a>
-<script type="module" src="/src/main.ts"></script></body></html>
+      <section class="control-strip glass">
+        <div class="control-main">
+          <label for="speed-select">Velocidade da simulação</label>
+          <select id="speed-select">
+            <option value="1">1× · Normal</option>
+            <option value="4" selected>4× · Rápida</option>
+            <option value="12">12× · Turbo</option>
+            <option value="30">30× · Acelerada</option>
+          </select>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span>Progresso do dia</span><strong id="day-progress-label">0%</strong></div>
+          <div class="progress-track"><div id="day-progress" class="progress-fill"></div></div>
+        </div>
+        <div class="status-pill" id="run-status"><i></i> PAUSADA</div>
+      </section>
+
+      <section class="metric-grid" aria-label="Indicadores da fazenda">
+        <article class="metric-card glass"><span class="metric-icon">🐄</span><span class="metric-label">Rebanho</span><strong id="metric-herd">0</strong><small>vacas Jersey</small></article>
+        <article class="metric-card glass"><span class="metric-icon">⚙️</span><span class="metric-label">Serviços ativos</span><strong id="metric-active">0</strong><small>em atendimento</small></article>
+        <article class="metric-card glass"><span class="metric-icon">⌛</span><span class="metric-label">Na fila</span><strong id="metric-queue">0</strong><small>aguardando estação</small></article>
+        <article class="metric-card glass"><span class="metric-icon">💧</span><span class="metric-label">Alertas de água</span><strong id="metric-water">0</strong><small>monitoramento simulado</small></article>
+        <article class="metric-card glass"><span class="metric-icon">🛠️</span><span class="metric-label">Integridade</span><strong id="metric-integrity">OK</strong><small id="metric-integrity-sub">sem inconsistências</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel glass">
+          <div class="panel-heading">
+            <div><p class="eyebrow">HERD MANAGEMENT</p><h2>Rebanho</h2></div>
+            <span class="subtle-count" id="cow-count">0 animais</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Animal</th><th>Estado</th><th>Atividade atual / próxima</th><th>Água</th><th></th></tr></thead>
+              <tbody id="cow-table"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel glass">
+          <div class="panel-heading">
+            <div><p class="eyebrow">INFRASTRUCTURE</p><h2>Estações</h2></div>
+            <span class="subtle-count" id="station-count">0 unidades</span>
+          </div>
+          <div id="station-list" class="station-list"></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel glass">
+          <div class="panel-heading">
+            <div><p class="eyebrow">EVENT STREAM</p><h2>Registro operacional</h2></div>
+            <span class="subtle-count">últimos eventos</span>
+          </div>
+          <div class="event-list" id="event-list" aria-live="polite"></div>
+        </article>
+        <article class="panel glass diagnostics-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">ENGINE HEALTH</p><h2>Diagnóstico</h2></div>
+            <span class="health-badge" id="diagnostic-badge">ÍNTEGRO</span>
+          </div>
+          <p class="diagnostic-copy" id="diagnostic-copy">Aguardando primeira leitura do motor.</p>
+          <div class="diagnostic-details" id="diagnostic-details"></div>
+          <div class="disclaimer">Os indicadores de bem-estar são parâmetros simplificados da simulação, não recomendações ou avaliações veterinárias.</div>
+        </article>
+      </section>
+    </main>
+
+    <footer><span>OCTÓVIUN STUDIOS</span><span>OCTO VET ENGINE <b>1.1.0</b></span><span>BUILT FOR THE HERD.</span></footer>
+  </div>
+
+  <dialog id="cow-dialog" class="cow-dialog glass">
+    <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+    <p class="eyebrow">ANIMAL PROFILE</p>
+    <h2 id="dialog-cow-name">Animal</h2>
+    <p class="dialog-subtitle" id="dialog-cow-id"></p>
+    <div id="dialog-cow-content"></div>
+  </dialog>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

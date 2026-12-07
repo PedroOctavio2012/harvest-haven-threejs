@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#dff8fb">
-  <meta name="description" content="Octo Vet Jersey Dairy Farm, simulação operacional de uma fazenda leiteira.">
+  <meta name="description" content="Octo Vet Jersey Dairy Farm — simulação de uma fazenda leiteira Jersey pela Octóviun Studios.">
   <title>Octo Vet | Jersey Dairy Farm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="app-shell">
     <header class="topbar glass">
-      <a class="brand" href="#" aria-label="Octo Vet início">
+      <a class="brand" href="#farm-scene" aria-label="Octo Vet início">
         <span class="brand-mark">O<span>8</span></span>
         <span><strong>OCTO VET</strong><small>JERSEY DAIRY FARM</small></span>
       </a>
@@ -31,16 +31,16 @@
         <div>
           <p class="eyebrow">OCTÓVIUN STUDIOS <span>·</span> FARM SYSTEMS</p>
           <h1>Central da <em>Fazenda.</em></h1>
-          <p class="hero-copy">Uma visão operacional da fazenda Jersey. Cada minuto, rota e estação faz parte da simulação.</p>
+          <p class="hero-copy">Acompanhe o rebanho Jersey, as estações e as atividades simuladas em uma fazenda leiteira.</p>
         </div>
-        <div class="hero-actions glass">
-          <button class="button button-primary" id="play-button">▶ Iniciar</button>
-          <button class="button button-soft" id="step-button">+ 1 passo</button>
-          <button class="button button-soft" id="reset-button">↻ Reiniciar</button>
+        <div class="hero-actions glass" aria-label="Controles da simulação">
+          <button class="button button-primary" id="play-button" type="button">▶ Iniciar</button>
+          <button class="button button-soft" id="step-button" type="button">+ 1 passo</button>
+          <button class="button button-soft" id="reset-button" type="button">↻ Reiniciar</button>
         </div>
       </section>
 
-      <section class="control-strip glass">
+      <section class="control-strip glass" aria-label="Velocidade e progresso">
         <div class="control-main">
           <label for="speed-select">Velocidade da simulação</label>
           <select id="speed-select">
@@ -65,6 +65,14 @@
         <article class="metric-card glass"><span class="metric-icon">🛠️</span><span class="metric-label">Integridade</span><strong id="metric-integrity">OK</strong><small id="metric-integrity-sub">sem inconsistências</small></article>
       </section>
 
+      <section class="farm-view panel glass" aria-label="Fazenda tridimensional">
+        <div class="panel-heading">
+          <div><p class="eyebrow">AQUA PASTURES</p><h2>Fazenda em operação</h2></div>
+          <span class="subtle-count">Arraste para orbitar · roda para zoom</span>
+        </div>
+        <div id="farm-scene" class="farm-scene" role="img" aria-label="Cena 3D da fazenda Octo Vet com vacas Jersey e estações"></div>
+      </section>
+
       <section class="content-grid">
         <article class="panel glass">
           <div class="panel-heading">
@@ -78,7 +86,6 @@
             </table>
           </div>
         </article>
-
         <article class="panel glass">
           <div class="panel-heading">
             <div><p class="eyebrow">INFRASTRUCTURE</p><h2>Estações</h2></div>
@@ -103,12 +110,16 @@
           </div>
           <p class="diagnostic-copy" id="diagnostic-copy">Aguardando primeira leitura do motor.</p>
           <div class="diagnostic-details" id="diagnostic-details"></div>
-          <div class="disclaimer">Os indicadores de bem-estar são parâmetros simplificados da simulação, não recomendações ou avaliações veterinárias.</div>
+          <div class="disclaimer">Os indicadores são parâmetros simplificados da simulação, não recomendações ou avaliações veterinárias.</div>
         </article>
       </section>
     </main>
 
-    <footer><span>OCTÓVIUN STUDIOS</span><span>OCTO VET ENGINE <b>1.1.0</b></span><span>BUILT FOR THE HERD.</span></footer>
+    <footer>
+      <span>OCTÓVIUN STUDIOS</span>
+      <span>OCTO VET ENGINE <b>1.1.0</b></span>
+      <span>Base open source: <a href="https://github.com/carlomigueldy/harvest-haven-threejs" target="_blank" rel="noopener noreferrer">Harvest Haven Three.js</a> · MIT</span>
+    </footer>
   </div>
 
   <dialog id="cow-dialog" class="cow-dialog glass">

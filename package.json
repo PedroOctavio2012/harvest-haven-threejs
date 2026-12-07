@@ -5,12 +5,18 @@
   "type": "module",
   "description": "Octo Vet Jersey Dairy Farm simulation and local dashboard.",
   "scripts": {
-    "test": "node --test",
+    "dev": "vite --host 127.0.0.1",
     "serve": "vite --host 127.0.0.1",
-    "check": "node --check src/engine/octo-vet-engine.mjs && node --check src/app.js",
-    "doctor": "node scripts/environment-check.mjs"
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "check": "node --check src/engine/octo-vet-engine.mjs && node --check src/app.js && node --check src/octo-vet-visual.js",
+    "doctor": "node environment-check.mjs"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
   },
   "devDependencies": {
-    "vite": "^6.4.1"
+    "vite": "^8.1.3"
   }
 }

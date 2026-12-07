@@ -34,6 +34,7 @@ const stationLabels = {
   [StationType.MILKING]: 'Ordenha', [StationType.FEEDING]: 'Alimentação', [StationType.RESTING]: 'Descanso',
   [StationType.PASTURE]: 'Pastagem', [StationType.WATER]: 'Água',
 };
+const taskTypes = Object.values(StationType);
 
 function createFarm() {
   stopSimulation();
@@ -59,11 +60,10 @@ function stopSimulation() {
   running = false;
   if (timer !== null) window.clearInterval(timer);
   timer = null;
-  if (els.play) {
-    els.play.textContent = '▶ Iniciar';
-    els.status.classList.remove('running');
-    els.status.innerHTML = '<i></i> PAUSADA';
-  }
+  if (!els.play) return;
+  els.play.textContent = '▶ Iniciar';
+  els.status.classList.remove('running');
+  els.status.innerHTML = '<i></i> PAUSADA';
 }
 function render() {
   const snapshot = simulation.getSnapshot();
@@ -144,6 +144,9 @@ function showCowProfile(cowId) {
   const schedule = simulation.getCowSchedule(cowId);
   els.dialogName.textContent = cow.name;
   els.dialogId.textContent = `${cow.id} · Raça ${cow.breed}`;
+  const taskOptions = taskTypes.map((type) => `<option value="${type}">${stationLabels[type]}</option>`).join('');
+  const cancellable = schedule.pending.filter((task) => ['planned', 'active'].includes(task.status));
+  const cancelOptions = cancellable.map((task) => `<option value="${escapeHtml(task.id)}">${escapeHtml(task.label)} · ${task.status === 'active' ? 'ativa' : 'planejada'}</option>`).join('');
   els.dialogContent.innerHTML = `<div class="profile-grid">
     <div class="profile-stat"><span>Estado atual</span><strong>${escapeHtml(stateLabels[cow.state] ?? cow.state)}</strong></div>
     <div class="profile-stat"><span>Tempo desde água</span><strong>${formatDuration(cow.welfare.minutesSinceWater)}</strong></div>
@@ -152,8 +155,36 @@ function showCowProfile(cowId) {
     <div class="profile-stat"><span>Deslocamento</span><strong>${formatDuration(cow.stats.travelMinutes)}</strong></div>
     <div class="profile-stat"><span>Replanejamentos</span><strong>${cow.stats.replans}</strong></div></div>
     <p class="dialog-subtitle">Próxima atividade: ${escapeHtml(cow.nextTask?.label ?? 'Nenhuma')}</p>
-    <p class="dialog-subtitle">Histórico recente: ${schedule.recent.length} registro(s).</p>`;
-  els.dialog.showModal();
+    <p class="dialog-subtitle">Histórico recente: ${schedule.recent.length} registro(s).</p>
+    <form class="task-controls" id="task-controls">
+      <label for="task-kind">Agendar atividade</label>
+      <div class="task-control-row"><select id="task-kind">${taskOptions}</select><input id="task-duration" type="number" min="1" max="1440" value="5" aria-label="Duração em minutos"><button class="small-action" type="submit">Agendar</button></div>
+      ${cancellable.length ? `<label for="cancel-task">Cancelar atividade</label><div class="task-control-row"><select id="cancel-task">${cancelOptions}</select><button class="small-action" id="cancel-task-button" type="button">Cancelar</button></div>` : ''}
+      <p class="dialog-subtitle" id="task-feedback" aria-live="polite"></p>
+    </form>`;
+  els.dialogContent.querySelector('#task-controls').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const kind = els.dialogContent.querySelector('#task-kind').value;
+    const duration = Number(els.dialogContent.querySelector('#task-duration').value);
+    try {
+      simulation.scheduleTask(cowId, { kind, duration });
+      render();
+      showCowProfile(cowId);
+      els.dialogContent.querySelector('#task-feedback').textContent = 'Atividade adicionada à programação.';
+    } catch (error) {
+      els.dialogContent.querySelector('#task-feedback').textContent = error.message;
+    }
+  });
+  const cancelButton = els.dialogContent.querySelector('#cancel-task-button');
+  if (cancelButton) cancelButton.addEventListener('click', () => {
+    const taskId = els.dialogContent.querySelector('#cancel-task').value;
+    const result = simulation.cancelTask(cowId, taskId);
+    render();
+    showCowProfile(cowId);
+    const feedback = els.dialogContent.querySelector('#task-feedback');
+    feedback.textContent = result.cancelled ? 'Atividade cancelada.' : 'Não foi possível cancelar essa atividade.';
+  });
+  if (!els.dialog.open) els.dialog.showModal();
 }
 function formatDuration(minutes) {
   const safe = Math.max(0, Math.floor(minutes));
@@ -172,4 +203,15 @@ els.step.addEventListener('click', () => { stopSimulation(); stepSimulation(); }
 els.reset.addEventListener('click', createFarm);
 $('#engine-version').textContent = `v${SIM_VERSION}`;
 window.addEventListener('beforeunload', () => { stopSimulation(); farmScene.dispose(); });
+
+window.OctoVet = {
+  getSnapshot: () => simulation.getSnapshot(),
+  getReport: () => simulation.getOperationalReport(),
+  getDiagnostics: () => simulation.getDiagnostics(),
+  getCow: (cowId) => simulation.getCow(cowId),
+  scheduleTask: (cowId, task) => { const result = simulation.scheduleTask(cowId, task); render(); return result; },
+  cancelTask: (cowId, taskId) => { const result = simulation.cancelTask(cowId, taskId); render(); return result; },
+  step: () => { const result = simulation.step(); render(); return result; },
+};
+
 createFarm();

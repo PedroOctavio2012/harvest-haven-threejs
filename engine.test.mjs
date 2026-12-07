@@ -6,7 +6,7 @@ import {
   createDemoScenario,
   createSimulation,
   validateScenario,
-} from '../src/engine/octo-vet-engine.mjs';
+} from './src/engine/octo-vet-engine.mjs';
 
 const makeSim = (extraConfig = {}) => createSimulation(
   createDemoScenario({ config: { randomDelayChance: 0, ...extraConfig } }),
